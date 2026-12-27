@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花间小筑｜鲜花绿植商城</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand" id="brandName">花间小筑 <small>FLOWER SHOP</small></div>
+    <div class="top-note">鲜花绿植主题 · 学号末位 2 专属优惠</div>
+    <a class="cart-link" href="#cartArea">购物车 <b id="cartCount">0</b></a>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">ONLINE FLOWER SHOP</p>
+      <h1 id="heroTitle">欢迎来到花间小筑</h1>
+      <p class="hero-text" id="heroText">玫瑰、向日葵与桌面盆栽，把新鲜和绿意送到身边。09:00–11:00 减 6 元，18:00–20:00 减 4 元。</p>
+      <a class="hero-link" href="#goodsArea">开始选花</a>
+    </div>
+    <div class="hero-icon">🌷</div>
+  </div>
+
+  <div class="clock-order-grid">
+    <div class="panel clock-panel">
+      <p class="eyebrow">CURRENT TIME</p>
+      <h2>现在几点？</h2>
+      <div class="clock">
+        <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+        <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+        <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+        <i class="hand hour" id="hourHand"></i>
+        <i class="hand minute" id="minuteHand"></i>
+        <i class="hand second" id="secondHand"></i>
+        <i class="pin"></i>
+      </div>
+      <div class="digital" id="digitalTime">00:00:00</div>
+      <div class="date" id="dateText">正在获取日期</div>
+      <div class="time-rule" id="timeRule">正在判断优惠时段</div>
+    </div>
+
+    <div class="panel order-panel" id="cartArea">
+      <p class="eyebrow">ORDER SUMMARY</p>
+      <h2>我的购物车</h2>
+      <div id="cartItems" class="cart-items">请先选择商品。</div>
+      <div class="summary">
+        <div><p>商品总额</p><b id="goodsTotal">¥0.00</b></div>
+        <div><p>配送费用</p><b id="deliveryFee">¥0.00</b></div>
+        <div><p>金额优惠</p><b id="amountDiscount">-¥0.00</b></div>
+        <div><p>时间优惠</p><b id="timeDiscount">-¥0.00</b></div>
+        <div class="pay-total"><p>最终应付</p><b id="finalTotal">¥0.00</b></div>
+      </div>
+      <input type="button" class="checkout-btn" value="确认结算" onclick="checkout()">
+      <div id="checkoutMessage" class="message">选择商品后即可结算。</div>
+    </div>
+  </div>
+
+  <div class="goods-heading" id="goodsArea">
+    <div>
+      <h2>本店精选鲜花绿植</h2>
+      <p>共展示 3 种商品：前两种使用 Emoji，第三种使用 images 文件夹中的本地图片。</p>
+    </div>
+  </div>
+
+  <div class="goods-grid">
+    <div class="goods-card">
+      <div class="goods-picture"><span class="emoji-product">🌹</span><i>鲜花商品 01</i></div>
+      <h3 id="goodsName0">浪漫红玫瑰花束</h3>
+      <p class="goods-desc">11 枝红玫瑰 · 表白纪念日</p>
+      <div class="goods-price">¥<span id="goodsPrice0">49.90</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(0)">
+    </div>
+
+    <div class="goods-card">
+      <div class="goods-picture"><span class="emoji-product">🌻</span><i>鲜花商品 02</i></div>
+      <h3 id="goodsName1">向阳向日葵花束</h3>
+      <p class="goods-desc">暖黄色系 · 生日祝福</p>
+      <div class="goods-price">¥<span id="goodsPrice1">29.90</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(1)">
+    </div>
+
+    <div class="goods-card">
+      <div class="goods-picture">
+        <img src="images/product3.svg" alt="桌面多肉盆栽" id="productImage">
+        <i>绿植商品 03</i>
+      </div>
+      <h3 id="goodsName2">桌面多肉盆栽</h3>
+      <p class="goods-desc">饱满好养 · 适合书桌办公</p>
+      <div class="goods-price">¥<span id="goodsPrice2">15.90</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(2)">
+    </div>
+  </div>
+
+  <div class="rules panel">
+    <h2>本店优惠规则</h2>
+    <div class="rules-grid">
+      <div>
+        <b>金额优惠与配送费</b>
+        <p id="amountRuleText">未满 59 元按原价结算且不收配送费；59 元至不足 99 元加收 6 元配送费；满 99 元立减 10 元且不收配送费。</p>
+      </div>
+      <div>
+        <b>学号末位 2 时间优惠</b>
+        <p id="timeRuleText">09:00–11:00 减 6 元；18:00–20:00 减 4 元。</p>
+      </div>
+      <div>
+        <b>最终金额公式</b>
+        <p>最终应付金额＝商品总额＋配送费－金额优惠－时间优惠。金额优惠和时间优惠可按规则叠加。</p>
+      </div>
+    </div>
+    <p class="note">说明：本页面仅为课堂模拟，不连接真实数据库、支付系统或配送服务。</p>
+  </div>
+
+  <div class="footer">花间小筑 · 个性化线上商城作业｜学号：202511160202</div>
+</div>
+
+<script>
+// ===================== 店铺与商品数据 =====================
+var shopName = "花间小筑";
+var goods = [
+  { name: "浪漫红玫瑰花束", price: 49.90 },
+  { name: "向阳向日葵花束", price: 29.90 },
+  { name: "桌面多肉盆栽", price: 15.90 }
+];
+
+// ===================== 学号末位 2 的专属时间优惠 =====================
+// 优惠一：09:00-11:00 减 6 元
+var morningStart = 9 * 60;
+var morningEnd = 11 * 60;
+var morningOff = 6;
+
+// 优惠二：18:00-20:00 减 4 元
+var eveningStart = 18 * 60;
+var eveningEnd = 20 * 60;
+var eveningOff = 4;
+
+// 购物车数组分别记录三种商品的数量
+var cart = [0, 0, 0];
+
+// 点击“加入购物车”：对应商品数量加 1
+function addToCart(index) {
+  cart[index] = cart[index] + 1;
+  document.getElementById("checkoutMessage").innerHTML = "已加入 1 件“" + goods[index].name + "”。";
+  showCart();
+}
+
+// 点击“移除1件”：对应商品数量减 1
+function removeItem(index) {
+  if (cart[index] > 0) {
+    cart[index] = cart[index] - 1;
+  }
+  showCart();
+}
+
+// 遍历购物车数组，生成购物车明细并计算商品总额
+function showCart() {
+  var goodsTotal = 0;
+  var count = 0;
+  var cartText = "";
+  var i;
+  var itemTotal;
+
+  for (i = 0; i < goods.length; i++) {
+    if (cart[i] > 0) {
+      itemTotal = goods[i].price * cart[i];
+      goodsTotal = goodsTotal + itemTotal;
+      count = count + cart[i];
+
+      cartText = cartText +
+        "<div class='cart-row'>" +
+          "<p>" + goods[i].name + " × " + cart[i] + "</p>" +
+          "<b>¥" + itemTotal.toFixed(2) + "</b>" +
+          "<input type='button' value='移除1件' onclick='removeItem(" + i + ")'>" +
+        "</div>";
+    }
+  }
+
+  if (count === 0) {
+    cartText = "请先选择商品。";
+  }
+
+  document.getElementById("cartItems").innerHTML = cartText;
+  document.getElementById("cartCount").innerHTML = count;
+  document.getElementById("goodsTotal").innerHTML = "¥" + goodsTotal.toFixed(2);
+
+  calculateOrder(goodsTotal);
+}
+
+// 根据商品总额、配送规则、金额优惠和当前时间计算最终应付金额
+function calculateOrder(goodsTotal) {
+  var deliveryFee = 0;
+  var amountDiscount = 0;
+  var timeDiscount = 0;
+  var finalTotal;
+  var now = new Date();
+  var currentMinutes = now.getHours() * 60 + now.getMinutes();
+  var isMorningTime = currentMinutes >= morningStart && currentMinutes < morningEnd;
+  var isEveningTime = currentMinutes >= eveningStart && currentMinutes < eveningEnd;
+
+  // 统一金额优惠与配送费规则
+  if (goodsTotal < 59) {
+    deliveryFee = 0;
+    amountDiscount = 0;
+  } else if (goodsTotal < 99) {
+    deliveryFee = 6;
+    amountDiscount = 0;
+  } else {
+    deliveryFee = 0;
+    amountDiscount = 10;
+  }
+
+  // 学号末位 2 的两个专属优惠时段
+  if (isMorningTime) {
+    timeDiscount = morningOff;
+  } else if (isEveningTime) {
+    timeDiscount = eveningOff;
+  } else {
+    timeDiscount = 0;
+  }
+
+  finalTotal = goodsTotal + deliveryFee - amountDiscount - timeDiscount;
+
+  // 优惠金额不超过订单金额，避免模拟订单出现负数
+  if (finalTotal < 0) {
+    finalTotal = 0;
+  }
+
+  document.getElementById("deliveryFee").innerHTML = "¥" + deliveryFee.toFixed(2);
+  document.getElementById("amountDiscount").innerHTML = "-¥" + amountDiscount.toFixed(2);
+  document.getElementById("timeDiscount").innerHTML = "-¥" + timeDiscount.toFixed(2);
+  document.getElementById("finalTotal").innerHTML = "¥" + finalTotal.toFixed(2);
+}
+
+// 模拟结算按钮：只做课堂模拟提示
+function checkout() {
+  var count = 0;
+  var i;
+
+  for (i = 0; i < cart.length; i++) {
+    count = count + cart[i];
+  }
+
+  if (count === 0) {
+    document.getElementById("checkoutMessage").innerHTML = "购物车为空，请先选择商品。";
+  } else {
+    document.getElementById("checkoutMessage").innerHTML =
+      "订单已生成（课堂模拟），共 " + count + " 件商品，应付金额以右侧结算结果为准。";
+  }
+}
+
+// 数字时间、日期、星期和 CSS 模拟时钟指针
+function showTime() {
+  var now = new Date();
+  var year = now.getFullYear();
+  var month = now.getMonth() + 1;
+  var day = now.getDate();
+  var hour = now.getHours();
+  var minute = now.getMinutes();
+  var second = now.getSeconds();
+  var weekNames = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  var weekText = weekNames[now.getDay()];
+
+  var timeText =
+    String(hour).padStart(2, "0") + ":" +
+    String(minute).padStart(2, "0") + ":" +
+    String(second).padStart(2, "0");
+
+  document.getElementById("digitalTime").innerHTML = timeText;
+  document.getElementById("dateText").innerHTML =
+    year + "年" + month + "月" + day + "日 " + weekText;
+
+  var hourAngle = (hour % 12) * 30 + minute * 0.5;
+  var minuteAngle = minute * 6 + second * 0.1;
+  var secondAngle = second * 6;
+
+  document.getElementById("hourHand").style.transform =
+    "translateX(-50%) rotate(" + hourAngle + "deg)";
+  document.getElementById("minuteHand").style.transform =
+    "translateX(-50%) rotate(" + minuteAngle + "deg)";
+  document.getElementById("secondHand").style.transform =
+    "translateX(-50%) rotate(" + secondAngle + "deg)";
+
+  var currentMinutes = hour * 60 + minute;
+  var isMorningTime = currentMinutes >= morningStart && currentMinutes < morningEnd;
+  var isEveningTime = currentMinutes >= eveningStart && currentMinutes < eveningEnd;
+
+  if (isMorningTime) {
+    document.getElementById("timeRule").innerHTML =
+      "上午优惠中：当前下单减 " + morningOff + " 元（09:00–11:00）";
+  } else if (isEveningTime) {
+    document.getElementById("timeRule").innerHTML =
+      "傍晚优惠中：当前下单减 " + eveningOff + " 元（18:00–20:00）";
+  } else {
+    document.getElementById("timeRule").innerHTML =
+      "当前不在优惠时段；优惠为 09:00–11:00 减6元、18:00–20:00 减4元。";
+  }
+
+  showCart();
+}
+
+// 页面打开时立即显示一次，之后每秒刷新
+showCart();
+showTime();
+setInterval(showTime, 1000);
+</script>
+</body>
+</html>
